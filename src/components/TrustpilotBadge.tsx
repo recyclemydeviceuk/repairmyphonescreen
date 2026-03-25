@@ -31,7 +31,7 @@ function TrustpilotBadge() {
   }, []);
 
   return (
-    <section className="bg-white py-4 border-b border-gray-100">
+    <section className="bg-gray-900 py-4 border-b border-gray-800">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <a
           href="https://uk.trustpilot.com/review/repairmyphonescreen.co.uk"
@@ -45,30 +45,30 @@ function TrustpilotBadge() {
               <rect width="120" height="120" rx="6" fill="#00B67A"/>
               <path d="M60 18L69 48H99L75 66L84 96L60 78L36 96L45 66L21 48H51L60 18Z" fill="white"/>
             </svg>
-            <span className="text-lg font-bold text-gray-900">Trustpilot</span>
+            <span className="text-lg font-bold text-white">Trustpilot</span>
           </div>
 
           {/* Divider */}
-          <div className="hidden sm:block w-px h-6 bg-gray-200"></div>
+          <div className="hidden sm:block w-px h-6 bg-gray-700"></div>
 
           {/* Stars & Rating */}
           <div className="flex items-center gap-2">
             <div className="flex items-center">
               {[1, 2, 3, 4, 5].map((star) => (
-                <div key={star} className={`w-5 h-5 flex items-center justify-center mr-0.5 ${star <= Math.round(rating) ? 'bg-[#00B67A]' : 'bg-gray-300'}`}>
+                <div key={star} className={`w-5 h-5 flex items-center justify-center mr-0.5 ${star <= Math.round(rating) ? 'bg-[#00B67A]' : 'bg-gray-700'}`}>
                   <Star className="w-3.5 h-3.5 fill-white text-white" />
                 </div>
               ))}
             </div>
-            <span className="text-lg font-bold text-gray-900">{rating.toFixed(1)}</span>
+            <span className="text-lg font-bold text-white">{rating.toFixed(1)}</span>
           </div>
 
           {/* Divider */}
-          <div className="hidden sm:block w-px h-6 bg-gray-200"></div>
+          <div className="hidden sm:block w-px h-6 bg-gray-700"></div>
 
           {/* Reviews Count */}
-          <span className="text-gray-600">
-            Based on <span className="font-semibold text-[#00B67A] underline">{reviewsCount.toLocaleString()} reviews</span>
+          <span className="text-gray-300">
+            Based on <span className="font-semibold text-[#00B67A]">{reviewsCount.toLocaleString()} reviews</span>
           </span>
         </a>
       </div>

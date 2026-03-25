@@ -1,80 +1,85 @@
-import { Calendar, Package, Wrench } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { MousePointerClick, PackageCheck, Truck } from 'lucide-react';
+import { DotLottieReact } from '@lottiefiles/dotlottie-react';
+
+const steps = [
+  {
+    number: '01',
+    icon: MousePointerClick,
+    title: 'Book Online',
+    description: 'Pay online and receive a unique order number to track your repair.',
+    lottie: 'https://lottie.host/815465b1-e58c-4751-80f0-307be89151fe/9bCkO2dQde.lottie',
+  },
+  {
+    number: '02',
+    icon: PackageCheck,
+    title: 'Post Your Device',
+    description: 'Pack securely and post to our repair centre — we start work the moment it arrives.',
+    lottie: 'https://lottie.host/62264d29-b275-4491-919c-73bc1b9eae01/LW1u57OCYj.lottie',
+  },
+  {
+    number: '03',
+    icon: Truck,
+    title: 'Repaired & Sent Back',
+    description: 'Same-day fix with genuine parts, returned via Royal Mail Special Delivery.',
+    lottie: 'https://lottie.host/ec06f879-2c67-4b82-bd4e-af3ca0b470b3/Wc7SqfEumj.lottie',
+  },
+];
 
 function PostalRepair() {
-  const steps = [
-    {
-      icon: Calendar,
-      step: '01',
-      title: 'Book Your Repair Online',
-      description: 'Pay online and receive your unique order number'
-    },
-    {
-      icon: Package,
-      step: '02',
-      title: 'Post Your Phone to Us',
-      description: 'Package securely and post to our repair centre'
-    },
-    {
-      icon: Wrench,
-      step: '03',
-      title: 'We Repair & Post Back',
-      description: 'Same-day repair with genuine parts via Royal Mail'
-    }
-  ];
-
   return (
-    <section className="bg-gradient-to-br from-gray-100 via-gray-50 to-gray-100 py-16 sm:py-20">
+    <section className="bg-gray-50 py-16 sm:py-20">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+
         {/* Heading */}
-        <div className="text-center mb-16">
-          <h2 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-gray-900 mb-4">
-            How Our Postal Repair Works
+        <div className="text-center mb-14">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-gray-900 leading-tight">
+            How Our{' '}
+            <span className="text-red-600">Postal Repair</span>{' '}
+            Process Works
           </h2>
+          <p className="mt-4 text-gray-500 text-base max-w-xl mx-auto leading-relaxed">
+            No hassle — send your device to us and we'll fix it fast with genuine parts and post it straight back to you.
+          </p>
         </div>
 
-        {/* Steps */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-12 relative">
-          {steps.map((step, index) => {
-            const Icon = step.icon;
-            return (
-              <div key={index} className="relative">
-                {/* Connector line - hidden on mobile */}
-                {index < steps.length - 1 && (
-                  <div className="hidden md:block absolute top-16 left-full w-full h-0.5 bg-gradient-to-r from-red-300 to-transparent z-0" style={{ width: 'calc(100% - 4rem)' }} />
-                )}
-                
-                {/* Card */}
-                <div className="relative bg-white rounded-3xl p-8 border border-gray-200 hover:border-red-200 hover:shadow-xl transition-all duration-300 group">
-                  {/* Step Number */}
-                  <div className="flex items-center justify-between mb-6">
-                    <span className="text-5xl font-bold text-gray-100 group-hover:text-red-200 transition-colors">
-                      {step.step}
-                    </span>
-                    <div className="w-14 h-14 bg-gradient-to-br from-red-500 to-red-600 rounded-2xl flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
-                      <Icon className="w-7 h-7 text-white" />
-                    </div>
-                  </div>
-
-                  {/* Content */}
-                  <h3 className="text-xl font-bold text-gray-900 mb-3">
-                    {step.title}
-                  </h3>
-                  <p className="text-gray-600 text-sm leading-relaxed">
-                    {step.description}
-                  </p>
+        {/* 3-column cards */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+          {steps.map(({ number, icon: Icon, title, description, lottie }) => (
+            <div
+              key={number}
+              className="bg-white rounded-3xl p-7 border border-gray-200 hover:border-red-200 hover:shadow-lg transition-all duration-300 flex flex-col gap-5 h-full"
+            >
+              {/* Step badge + icon row */}
+              <div className="flex items-center justify-between">
+                <span className="inline-flex items-center justify-center w-10 h-10 rounded-full bg-red-600 text-white text-sm font-black shadow-md">
+                  {number}
+                </span>
+                <div className="w-12 h-12 bg-red-50 rounded-2xl flex items-center justify-center">
+                  <Icon className="w-6 h-6 text-red-600" />
                 </div>
               </div>
-            );
-          })}
+
+              {/* Illustration */}
+              <div className="flex items-center justify-center h-64 bg-gray-50 rounded-2xl overflow-hidden">
+                {lottie ? (
+                  <DotLottieReact src={lottie} loop autoplay style={{ width: 260, height: 260 }} />
+                ) : (
+                  <div className="w-20 h-20 rounded-full bg-red-100 flex items-center justify-center shadow-inner">
+                    <Icon className="w-10 h-10 text-red-500" />
+                  </div>
+                )}
+              </div>
+
+              {/* Title */}
+              <h3 className="text-lg font-black text-gray-900 leading-snug">{title}</h3>
+
+              {/* Description */}
+              <p className="text-gray-500 text-sm leading-relaxed">{description}</p>
+
+            </div>
+          ))}
         </div>
 
-        {/* CTA Button */}
-        <div className="mt-12 text-center">
-          <Link to="/book-repair" className="inline-block px-8 py-4 bg-red-600 hover:bg-red-700 text-white font-semibold rounded-full shadow-lg hover:shadow-xl hover:scale-105 transition-all duration-200">
-            Get Started
-          </Link>
-        </div>
       </div>
     </section>
   );

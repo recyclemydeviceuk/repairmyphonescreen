@@ -3,6 +3,10 @@ import Hero from './components/Hero';
 import TrustpilotBadge from './components/TrustpilotBadge';
 import RepairsWeDo from './components/DevicesWeDo';
 import BrandRepairs from './components/BrandRepairs';
+import PopularRepairs from './components/PopularRepairs';
+import TrustBanner from './components/TrustBanner';
+import WhyTrustUs from './components/WhyTrustUs';
+import FAQSection from './components/FAQSection';
 import USPs from './components/USPs';
 import RepairServices from './components/RepairServices';
 import PostalRepair from './components/PostalRepair';
@@ -19,10 +23,12 @@ function App() {
       <Hero />
       <TrustpilotBadge />
       <RepairsWeDo />
-      <BrandRepairs />
-      <USPs />
-      <RepairServices />
       <PostalRepair />
+      <BrandRepairs />
+      <PopularRepairs />
+      <TrustBanner />
+      <WhyTrustUs />
+      <FAQSection />
       <AboutUs />
       <ReviewsSection />
       <Newsletter />

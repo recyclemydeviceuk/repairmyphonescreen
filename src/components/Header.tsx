@@ -74,10 +74,10 @@ function Header() {
       {/* Main header row */}
       <div className="border-b border-gray-100">
         <div className="max-w-7xl mx-auto px-3 sm:px-4 lg:px-8">
-          <div className="flex items-center py-3 sm:py-4 gap-4">
+          <div className="flex items-center justify-between py-3 sm:py-4 gap-4">
 
             {/* Left: Hamburger + Logo */}
-            <div className="flex items-center gap-3 shrink-0">
+            <div className="flex items-center gap-3 shrink-0 flex-1 lg:flex-none">
               <button
                 onClick={() => setMobileMenuOpen(true)}
                 className="lg:hidden p-2 text-gray-500 hover:text-red-600 hover:bg-red-50 rounded-xl transition-colors"
@@ -95,7 +95,7 @@ function Header() {
             </div>
 
             {/* Centre: Search */}
-            <div className="hidden sm:block flex-1 max-w-lg relative">
+            <div className="hidden lg:block flex-1 max-w-2xl mx-auto relative">
               <div className={`relative flex items-center transition-all duration-200 ${showSearchDropdown ? 'ring-2 ring-red-500 bg-white rounded-2xl shadow-xl' : 'bg-gray-100 rounded-2xl'}`}>
                 <Search className={`absolute left-4 w-4 h-4 transition-colors ${showSearchDropdown ? 'text-red-500' : 'text-gray-400'}`} />
                 <input
@@ -211,7 +211,7 @@ function Header() {
             </div>
 
             {/* Right: Actions */}
-            <div className="flex items-center gap-2 ml-auto shrink-0">
+            <div className="flex items-center justify-end gap-2 shrink-0 flex-1 lg:flex-none">
               <Link
                 to="/locations"
                 className="hidden md:flex items-center gap-2 bg-gray-900 hover:bg-red-600 text-white text-sm font-semibold px-4 py-2.5 rounded-xl transition-all duration-200"
